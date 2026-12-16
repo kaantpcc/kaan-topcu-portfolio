@@ -34,7 +34,7 @@ export default function HomePage() {
           <SectionHeader eyebrow={t.projects.eyebrow} title={t.projects.title} intro={t.projects.intro} />
           <div className="grid gap-5">
             {t.projects.items.map((project, index) => (
-              <ProjectCard key={project.title} project={project} index={index} />
+              <ProjectCard key={project.title} project={project} index={index} nextLabel={t.projects.nextLabel} />
             ))}
           </div>
           <AdditionalWork />

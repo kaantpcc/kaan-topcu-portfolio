@@ -31,7 +31,14 @@ export default function ExperienceTimeline() {
                 </div>
                 <time className="rounded-full border border-line bg-ink/[0.03] px-3 py-1.5 font-mono text-xs text-quiet">{item.date}</time>
               </div>
-              <p className="mt-4 text-sm leading-7 text-slatecopy md:text-base">{item.description}</p>
+              <ul className="mt-4 grid gap-2">
+                {item.highlights.map((highlight) => (
+                  <li key={highlight} className="flex gap-3 text-sm leading-7 text-slatecopy md:text-base">
+                    <span className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent/70" />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
             </motion.article>
           </div>
         ))}

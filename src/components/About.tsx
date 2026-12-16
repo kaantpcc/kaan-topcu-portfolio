@@ -27,8 +27,9 @@ export default function About() {
         <span className="absolute inset-x-0 top-0 h-1 bg-accent/70" />
         <div className="grid gap-7 md:grid-cols-[1.35fr_0.65fr] md:items-start">
           <div className="space-y-4 text-base leading-8 text-slatecopy">
-            <p>{t.description}</p>
-            <p>{t.secondary}</p>
+            {t.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
           <div className="grid gap-3">
             <div className="rounded-2xl border border-accent/15 bg-accent/[0.035] p-4">
@@ -40,6 +41,8 @@ export default function About() {
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">{t.education.label}</p>
                   <p className="mt-1 text-sm font-semibold text-ink">{t.education.school}</p>
                   <p className="text-sm text-slatecopy">{t.education.department}</p>
+                  <p className="mt-1 font-mono text-xs text-quiet">{t.education.date}</p>
+                  <p className="font-mono text-xs text-quiet">{t.education.gpa}</p>
                 </div>
               </div>
             </div>

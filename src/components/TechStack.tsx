@@ -1,9 +1,21 @@
 import { motion } from "framer-motion";
-import { Boxes, Braces, Cloud, Code2, Container, Database, GitBranch, KeyRound, LockKeyhole, MessageSquare, Rabbit, Send, Server, Sparkles, Wind } from "lucide-react";
+import { Activity, Bot, Boxes, Braces, Cloud, Code2, Container, Database, FileSearch, FlaskConical, Flame, GitBranch, KeyRound, LockKeyhole, MessageSquare, Rabbit, Send, Server, ShieldCheck, Sparkles, Wind, Workflow } from "lucide-react";
 import { content } from "../data/content";
 import { useLanguage } from "../hooks/useLanguage";
 
 const techMarks: Record<string, { label?: string; icon?: typeof Server; color: string }> = {
+  Java: { label: "J", color: "bg-orange-50 text-orange-700 border-orange-100" },
+  "Spring Security": { icon: ShieldCheck, color: "bg-green-50 text-green-700 border-green-100" },
+  FastAPI: { label: "F", color: "bg-teal-50 text-teal-700 border-teal-100" },
+  "Vue.js": { label: "V", color: "bg-emerald-50 text-emerald-700 border-emerald-100" },
+  Maven: { label: "M", color: "bg-red-50 text-red-700 border-red-100" },
+  JUnit: { icon: FlaskConical, color: "bg-lime-50 text-lime-700 border-lime-100" },
+  "GitHub Actions": { icon: Workflow, color: "bg-slate-50 text-slate-700 border-slate-200" },
+  Prometheus: { icon: Flame, color: "bg-orange-50 text-orange-700 border-orange-100" },
+  Grafana: { icon: Activity, color: "bg-amber-50 text-amber-700 border-amber-100" },
+  LLM: { icon: Bot, color: "bg-violet-50 text-violet-700 border-violet-100" },
+  RAG: { icon: FileSearch, color: "bg-indigo-50 text-indigo-700 border-indigo-100" },
+  NL2SQL: { icon: Database, color: "bg-sky-50 text-sky-700 border-sky-100" },
   "Node.js": { label: "N", color: "bg-emerald-50 text-emerald-700 border-emerald-100" },
   Express: { icon: Server, color: "bg-zinc-50 text-zinc-700 border-zinc-200" },
   "ASP.NET Core": { label: ".NET", color: "bg-violet-50 text-violet-700 border-violet-100" },

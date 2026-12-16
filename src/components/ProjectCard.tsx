@@ -1,18 +1,19 @@
-import { CheckCircle2, Github } from "lucide-react";
+import { CheckCircle2, Github, Package } from "lucide-react";
 import { motion } from "framer-motion";
 
 type Project = {
   title: string;
   role: string;
-  status?: string;
+  date?: string;
   description: string;
   highlights: readonly string[];
+  next?: string;
   stack: readonly string[];
   links?: readonly { label: string; url: string }[];
   architecture?: readonly string[];
 };
 
-export default function ProjectCard({ project, index }: { project: Project; index: number }) {
+export default function ProjectCard({ project, index, nextLabel }: { project: Project; index: number; nextLabel: string }) {
   return (
     <motion.article
       className="group relative overflow-hidden rounded-2xl border border-ink/[0.12] bg-white/[0.96] p-5 shadow-[0_14px_34px_rgba(17,24,39,0.075)] md:p-6"
@@ -27,7 +28,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent">{project.role}</p>
           <h3 className="mt-3 text-2xl font-semibold tracking-tight text-ink break-words">{project.title}</h3>
         </div>
-        {project.status ? <span className="rounded-full border border-accent/20 bg-accent/[0.08] px-3 py-1.5 font-mono text-xs font-semibold text-accent">{project.status}</span> : null}
+        {project.date ? <time className="rounded-full border border-line bg-ink/[0.03] px-3 py-1.5 font-mono text-xs text-quiet">{project.date}</time> : null}
       </div>
       <p className="relative mt-5 text-base leading-7 text-slatecopy">{project.description}</p>
       <ul className="relative mt-5 grid gap-2.5">
@@ -38,6 +39,11 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           </li>
         ))}
       </ul>
+      {project.next ? (
+        <p className="relative mt-4 text-sm leading-6 text-quiet">
+          <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent">{nextLabel}:</span> {project.next}
+        </p>
+      ) : null}
       <div className="relative mt-5 flex flex-wrap gap-2">
         {project.stack.map((item) => (
           <span key={item} className="rounded-full border border-line bg-ink/[0.03] px-3 py-1.5 font-mono text-xs text-slatecopy">
@@ -65,7 +71,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         <div className="relative mt-5 flex flex-wrap gap-2">
           {project.links.map((link) => (
             <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="btn-secondary min-h-10 px-4 py-2">
-              <Github size={16} /> {link.label}
+              {link.url.includes("github.com") ? <Github size={16} /> : <Package size={16} />} {link.label}
             </a>
           ))}
         </div>
